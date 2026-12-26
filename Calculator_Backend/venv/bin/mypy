@@ -1,0 +1,6 @@
+#!/Users/poojithabalineni/Calculator_Backend_Application_with_Testing_and_Security/Calculator_Backend/venv/bin/python
+import sys
+from mypy.__main__ import console_entry
+if __name__ == '__main__':
+    sys.argv[0] = sys.argv[0].removesuffix('.exe')
+    sys.exit(console_entry())
