@@ -81,6 +81,11 @@ Example request:
 {"a": 10, "b": 20}
 ```
 
+The request and response continue to use `a` and `b` for API compatibility;
+the Python models expose those values as `first_number` and `second_number`.
+Inputs must be JSON integers or floating-point numbers (booleans and numeric
+strings are rejected).
+
 Example response:
 
 ```json

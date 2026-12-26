@@ -2,7 +2,7 @@
 
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 Number = int | float
@@ -17,18 +17,20 @@ Operation = Literal[
 
 
 class CalculationRequest(BaseModel):
-    """Input fields for a two-number calculation."""
+    """Validated operands with descriptive Python names and stable JSON aliases."""
 
-    model_config = ConfigDict(strict=True)
+    model_config = ConfigDict(strict=True, populate_by_name=True)
 
-    a: Number
-    b: Number
+    first_number: Number = Field(validation_alias="a", serialization_alias="a")
+    second_number: Number = Field(validation_alias="b", serialization_alias="b")
 
 
 class CalculationResponse(BaseModel):
-    """Successful calculation response."""
+    """Calculation result with the established JSON field names."""
+
+    model_config = ConfigDict(populate_by_name=True)
 
     operation: Operation
-    a: Number
-    b: Number
+    first_number: Number = Field(validation_alias="a", serialization_alias="a")
+    second_number: Number = Field(validation_alias="b", serialization_alias="b")
     result: Number

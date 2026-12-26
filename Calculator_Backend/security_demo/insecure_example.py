@@ -6,6 +6,6 @@ password = "DummyPassword123"
 
 
 def print_demo_configuration() -> None:
-    """Print values only as a Bandit demonstration."""
+    """Print fake values as a Bandit demonstration."""
     print(email)
     print(password)

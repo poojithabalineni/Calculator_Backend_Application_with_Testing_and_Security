@@ -3,35 +3,51 @@
 Number = int | float
 
 
-def add(a: Number, b: Number) -> Number:
+def _validate_operands(first_number: Number, second_number: Number) -> None:
+    """Reject operands that are not integers or floating-point values."""
+    for operand_name, operand in (
+        ("first_number", first_number),
+        ("second_number", second_number),
+    ):
+        if isinstance(operand, bool) or not isinstance(operand, (int, float)):
+            raise TypeError(f"{operand_name} must be an integer or float")
+
+
+def add_numbers(first_number: Number, second_number: Number) -> Number:
     """Return the sum of two numbers."""
-    return a + b
+    _validate_operands(first_number, second_number)
+    return first_number + second_number
 
 
-def subtract(a: Number, b: Number) -> Number:
-    """Return the difference between two numbers."""
-    return a - b
+def subtract_numbers(first_number: Number, second_number: Number) -> Number:
+    """Return the first number minus the second."""
+    _validate_operands(first_number, second_number)
+    return first_number - second_number
 
 
-def multiply(a: Number, b: Number) -> Number:
+def multiply_numbers(first_number: Number, second_number: Number) -> Number:
     """Return the product of two numbers."""
-    return a * b
+    _validate_operands(first_number, second_number)
+    return first_number * second_number
 
 
-def divide(a: Number, b: Number) -> Number:
-    """Divide a by b."""
-    if b == 0:
-        raise ValueError("Division by zero is not allowed")
-    return a / b
+def divide_numbers(first_number: Number, second_number: Number) -> float:
+    """Return the quotient, or raise an error if the divisor is zero."""
+    _validate_operands(first_number, second_number)
+    if second_number == 0:
+        raise ZeroDivisionError("Division by zero is not allowed")
+    return first_number / second_number
 
 
-def modulus(a: Number, b: Number) -> Number:
-    """Return the remainder of a divided by b."""
-    if b == 0:
-        raise ValueError("Modulus by zero is not allowed")
-    return a % b
+def calculate_modulus(first_number: Number, second_number: Number) -> Number:
+    """Return the remainder, or raise an error if the divisor is zero."""
+    _validate_operands(first_number, second_number)
+    if second_number == 0:
+        raise ZeroDivisionError("Modulus by zero is not allowed")
+    return first_number % second_number
 
 
-def power(a: Number, b: Number) -> Number:
-    """Raise a to the power of b."""
-    return a**b
+def calculate_power(first_number: Number, second_number: Number) -> Number:
+    """Raise the first number to the power of the second."""
+    _validate_operands(first_number, second_number)
+    return first_number**second_number

@@ -13,8 +13,8 @@ app = FastAPI(
 
 
 @app.get("/", tags=["General"])
-def root() -> dict[str, str]:
-    """Return basic API information."""
+def get_api_metadata() -> dict[str, str]:
+    """Return the API name and useful endpoint paths."""
     return {
         "name": "Calculator Backend API",
         "docs": "/docs",
@@ -23,19 +23,22 @@ def root() -> dict[str, str]:
 
 
 @app.get("/health", tags=["General"])
-def health() -> dict[str, str]:
-    """Report application health."""
+def get_health_status() -> dict[str, str]:
+    """Return the current application health status."""
     return {"status": "ok"}
 
 
 @app.post("/calculate/add", response_model=CalculationResponse, tags=["Calculator"])
 def add_numbers(request: CalculationRequest) -> CalculationResponse:
-    """Add two numbers."""
+    """Return the sum of the request values."""
     return CalculationResponse(
         operation="addition",
-        a=request.a,
-        b=request.b,
-        result=calculator.add(request.a, request.b),
+        first_number=request.first_number,
+        second_number=request.second_number,
+        result=calculator.add_numbers(
+            request.first_number,
+            request.second_number,
+        ),
     )
 
 
@@ -45,12 +48,15 @@ def add_numbers(request: CalculationRequest) -> CalculationResponse:
     tags=["Calculator"],
 )
 def subtract_numbers(request: CalculationRequest) -> CalculationResponse:
-    """Subtract the second number from the first."""
+    """Return the first request value minus the second."""
     return CalculationResponse(
         operation="subtraction",
-        a=request.a,
-        b=request.b,
-        result=calculator.subtract(request.a, request.b),
+        first_number=request.first_number,
+        second_number=request.second_number,
+        result=calculator.subtract_numbers(
+            request.first_number,
+            request.second_number,
+        ),
     )
 
 
@@ -60,12 +66,15 @@ def subtract_numbers(request: CalculationRequest) -> CalculationResponse:
     tags=["Calculator"],
 )
 def multiply_numbers(request: CalculationRequest) -> CalculationResponse:
-    """Multiply two numbers."""
+    """Return the product of the request values."""
     return CalculationResponse(
         operation="multiplication",
-        a=request.a,
-        b=request.b,
-        result=calculator.multiply(request.a, request.b),
+        first_number=request.first_number,
+        second_number=request.second_number,
+        result=calculator.multiply_numbers(
+            request.first_number,
+            request.second_number,
+        ),
     )
 
 
@@ -75,18 +84,21 @@ def multiply_numbers(request: CalculationRequest) -> CalculationResponse:
     tags=["Calculator"],
 )
 def divide_numbers(request: CalculationRequest) -> CalculationResponse:
-    """Divide the first number by the second."""
+    """Return the quotient, or HTTP 400 if the divisor is zero."""
     try:
-        result = calculator.divide(request.a, request.b)
-    except ValueError as exc:
+        result = calculator.divide_numbers(
+            request.first_number,
+            request.second_number,
+        )
+    except ZeroDivisionError as error:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail=str(exc),
-        ) from exc
+            detail=str(error),
+        ) from error
     return CalculationResponse(
         operation="division",
-        a=request.a,
-        b=request.b,
+        first_number=request.first_number,
+        second_number=request.second_number,
         result=result,
     )
 
@@ -96,19 +108,22 @@ def divide_numbers(request: CalculationRequest) -> CalculationResponse:
     response_model=CalculationResponse,
     tags=["Calculator"],
 )
-def modulus_numbers(request: CalculationRequest) -> CalculationResponse:
-    """Return the remainder of dividing the first number by the second."""
+def calculate_modulus(request: CalculationRequest) -> CalculationResponse:
+    """Return the remainder, or HTTP 400 if the divisor is zero."""
     try:
-        result = calculator.modulus(request.a, request.b)
-    except ValueError as exc:
+        result = calculator.calculate_modulus(
+            request.first_number,
+            request.second_number,
+        )
+    except ZeroDivisionError as error:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail=str(exc),
-        ) from exc
+            detail=str(error),
+        ) from error
     return CalculationResponse(
         operation="modulus",
-        a=request.a,
-        b=request.b,
+        first_number=request.first_number,
+        second_number=request.second_number,
         result=result,
     )
 
@@ -118,11 +133,14 @@ def modulus_numbers(request: CalculationRequest) -> CalculationResponse:
     response_model=CalculationResponse,
     tags=["Calculator"],
 )
-def power_numbers(request: CalculationRequest) -> CalculationResponse:
-    """Raise the first number to the power of the second."""
+def calculate_power(request: CalculationRequest) -> CalculationResponse:
+    """Raise the first request value to the power of the second."""
     return CalculationResponse(
         operation="power",
-        a=request.a,
-        b=request.b,
-        result=calculator.power(request.a, request.b),
+        first_number=request.first_number,
+        second_number=request.second_number,
+        result=calculator.calculate_power(
+            request.first_number,
+            request.second_number,
+        ),
     )
